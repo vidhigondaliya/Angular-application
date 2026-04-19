@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="taskApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Task</title>
+
+    <script src="angular.js"></script>
+    <script src="taskModule.js"></script>
+</head>
+
+<body ng-controller="taskCtrl" style="background-color: rgba(193, 235, 41, 0.723);">
+
+<h1 style="background-color:black;color:white;text-align:center">
+    Student Details
+</h1>
+
+<!-- 🔍 SEARCH BOX -->
+<div style="text-align:center; margin:10px;">
+    <input type="text" ng-model="searchText" placeholder="Search student...." style="padding:5px;">
+</div>
+
+<table border="1">
+<tr>
+    <td>studentid</td>
+    <td>studentname</td>
+    <td>marks</td>
+    <td>clever</td>
+    <td>Edit / Delete</td>
+</tr>
+
+<!-- 🔥 FILTER APPLIED -->
+<tr ng-repeat="item in task | filter:searchText track by $index">
+    <td>{{item.studentid}}</td>
+    <td>{{item.studentname}}</td>
+    <td>{{item.marks}}</td>
+    <td>{{item.clever}}</td>
+    <td>
+        <button ng-click="deleteStudent(item.studentid)">Delete</button>
+        <button ng-click="edit(item)">Edit</button>
+    </td>
+</tr>
+</table>
+
+<form method="post" ng-submit="addNewStudent(newTask)">
+<h1 style="background-color:black;color:white;text-align:center">
+    Add Student
+</h1>
+
+<table>
+<tr>
+    <td>student id:</td>
+    <td><input type="text" ng-model="newTask.studentid"></td>
+</tr>
+
+<tr>
+    <td>student name :</td>
+    <td><input type="text" ng-model="newTask.studentname"></td>
+</tr>
+
+<tr>
+    <td>marks:</td>
+    <td><input type="text" ng-model="newTask.marks"></td>
+</tr>
+
+<tr>
+    <td>clever:</td>
+    <td>
+        <input type="radio" ng-model="newTask.clever" value="yes"> YES
+        <input type="radio" ng-model="newTask.clever" value="no"> NO
+
+    </td>
+</tr>
+
+<tr>
+    <td colspan="2">
+        <button type="submit" ng-disabled="editStatus">Add New Student</button>
+        <button type="button" ng-click="updateStudent(newTask)">Update Student</button>
+    </td>
+</tr>
+</table>
+
+<h1 style="background-color: rgb(0, 0, 0);color:rgb(194, 232, 0)">
+    Message : {{msg}}
+</h1>
+
+</form>
+
+</body>
+</html>
+
